@@ -599,7 +599,10 @@
         <div class="per">One dollar a month</div>
         <p>You keep the fire lit while the world gets built. Thank you for standing with us at the start.</p>
         <form class="checkout-form" data-tier="supporter" method="post" action="#">
-          <button class="btn btnember" type="submit">Become a Supporter</button>
+          <button class="btn btnember" type="submit">Give $1 monthly</button>
+        </form>
+        <form class="checkout-form" data-tier="supporter" data-kind="once" method="post" action="#">
+          <button class="btn btnghost" type="submit">Give $1 once</button>
         </form>
       </div>
       <div class="tier">
@@ -609,7 +612,10 @@
         <div class="per">Five dollars a month</div>
         <p>You fund real development time every single month. The warband salutes you, Champion.</p>
         <form class="checkout-form" data-tier="champion" method="post" action="#">
-          <button class="btn btnember" type="submit">Become a Champion</button>
+          <button class="btn btnember" type="submit">Give $5 monthly</button>
+        </form>
+        <form class="checkout-form" data-tier="champion" data-kind="once" method="post" action="#">
+          <button class="btn btnghost" type="submit">Give $5 once</button>
         </form>
       </div>
       <div class="tier">
@@ -619,7 +625,10 @@
         <div class="per">Twenty five dollars a month</div>
         <p>You carry this project on your shoulders. Legends like you turn a side project into a life.</p>
         <form class="checkout-form" data-tier="legend" method="post" action="#">
-          <button class="btn btnember" type="submit">Become a Legend</button>
+          <button class="btn btnember" type="submit">Give $25 monthly</button>
+        </form>
+        <form class="checkout-form" data-tier="legend" data-kind="once" method="post" action="#">
+          <button class="btn btnghost" type="submit">Give $25 once</button>
         </form>
       </div>
     </div>
@@ -699,6 +708,7 @@
       <p>Sponsor for a dollar if you can, tell a friend who dreams in dark fantasy, or ask about developer access if you build games yourself. Every road leads the same place: a world worth standing in, made by a community that believes in it.</p>
       <div class="start-cta">
         <a class="btn btnember" id="give-monthly" href="#sponsor">Give $1 a month</a>
+        <a class="btn btnghost" id="give-once" href="#sponsor">Give $1 once</a>
         <a class="btn btnghost" href="#developer-access">Developer access</a>
       </div>
     </div>
@@ -722,8 +732,9 @@
 </script>
 <script type="module" src="assets/viewer.js"></script>
 <script>
-  // Sponsor checkout runs on Stripe Payment Links, one per tier, held
-  // here so every sponsor button on the page reads from a single place.
+  // Sponsor checkout runs on Stripe Payment Links, a monthly and a
+  // one time link per tier, held here so every sponsor button on the
+  // page reads from a single place.
   // paymentsBase stays empty: no payments service is deployed for
   // Ashfall, so the contributor wall keeps its honest empty state.
   window.ASHFALL_CONFIG = {
@@ -731,7 +742,10 @@
     links: {
       supporter: "https://buy.stripe.com/7sY5kD9Uyebn9pz4y9bbG00",
       champion: "https://buy.stripe.com/5kQ6oHgiW0kx9pze8JbbG01",
-      legend: "https://buy.stripe.com/6oUeVdgiWc3ffNX3u5bbG02"
+      legend: "https://buy.stripe.com/6oUeVdgiWc3ffNX3u5bbG02",
+      supporterOnce: "https://buy.stripe.com/7sY28r3wac3f45f3u5bbG03",
+      championOnce: "https://buy.stripe.com/cNi9AT9Uyd7j9pzaWxbbG04",
+      legendOnce: "https://buy.stripe.com/9B614n6Im0kx9pzaWxbbG05"
     }
   };
 </script>
@@ -746,13 +760,14 @@
     // as a fallback for a tier with no link configured.
     document.querySelectorAll("form.checkout-form").forEach(function (form) {
       var tier = form.getAttribute("data-tier") || "";
+      var kind = form.getAttribute("data-kind") || "monthly";
       var hidden = document.createElement("input");
       hidden.type = "hidden";
       hidden.name = "tier";
       hidden.value = tier;
       form.appendChild(hidden);
       form.addEventListener("submit", function (event) {
-        var link = links[tier];
+        var link = kind === "once" ? links[tier + "Once"] : links[tier];
         if (link) {
           event.preventDefault();
           window.location.assign(link);
@@ -771,10 +786,14 @@
       });
     });
 
-    // The Start Now give action points at the Supporter payment link.
+    // The Start Now give actions point at the Supporter payment links.
     var give = document.getElementById("give-monthly");
     if (give && links.supporter) {
       give.href = links.supporter;
+    }
+    var giveOnce = document.getElementById("give-once");
+    if (giveOnce && links.supporterOnce) {
+      giveOnce.href = links.supporterOnce;
     }
 
     // Contributor wall: active contributors first, past contributors
