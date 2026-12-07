@@ -593,7 +593,7 @@
     <p class="lead">Pick a level that feels right. Every level comes with our gratitude and a community that is glad you are here.</p>
     <div class="tiers">
       <div class="tier">
-        <div class="tier-art"><img src="assets/tier-supporter.webp" alt="A fel crystal shard burning with green inner fire"></div>
+        <div class="tier-art"><img src="assets/tier-supporter.webp" alt="A small pile of gold coins on dark stone"></div>
         <h3>Supporter</h3>
         <div class="price">$1</div>
         <div class="per">One dollar a month</div>
@@ -603,7 +603,7 @@
         </form>
       </div>
       <div class="tier">
-        <div class="tier-art"><img src="assets/tier-champion.webp" alt="A close view of an ornate cuirass with glowing gold trim"></div>
+        <div class="tier-art"><img src="assets/tier-champion.webp" alt="A larger heap of gold coins spilling from a leather sack beside stacked gold bars"></div>
         <h3>Champion</h3>
         <div class="price">$5</div>
         <div class="per">Five dollars a month</div>
@@ -613,7 +613,7 @@
         </form>
       </div>
       <div class="tier">
-        <div class="tier-art"><img src="assets/tier-legend.webp" alt="A flaming greatsword planted in cracked black stone"></div>
+        <div class="tier-art"><img src="assets/tier-legend.webp" alt="A treasure chest overflowing with gold coins and jeweled gold pieces"></div>
         <h3>Legend</h3>
         <div class="price">$25</div>
         <div class="per">Twenty five dollars a month</div>
@@ -698,7 +698,7 @@
       <h2>Start now</h2>
       <p>Sponsor for a dollar if you can, tell a friend who dreams in dark fantasy, or ask about developer access if you build games yourself. Every road leads the same place: a world worth standing in, made by a community that believes in it.</p>
       <div class="start-cta">
-        <a class="btn btnember" href="#sponsor">Give $1 a month</a>
+        <a class="btn btnember" id="give-monthly" href="#sponsor">Give $1 a month</a>
         <a class="btn btnghost" href="#developer-access">Developer access</a>
       </div>
     </div>
@@ -722,26 +722,42 @@
 </script>
 <script type="module" src="assets/viewer.js"></script>
 <script>
-  // Payments service address. Empty while this page is staged: the tier
-  // buttons show their not open yet note and the contributor wall shows
-  // its empty state. At go live, set this to the deployed payments
-  // address and both light up. Checkout products for Ashfall come later.
-  window.ASHFALL_CONFIG = { paymentsBase: "" };
+  // Sponsor checkout runs on Stripe Payment Links, one per tier, held
+  // here so every sponsor button on the page reads from a single place.
+  // paymentsBase stays empty: no payments service is deployed for
+  // Ashfall, so the contributor wall keeps its honest empty state.
+  window.ASHFALL_CONFIG = {
+    paymentsBase: "",
+    links: {
+      supporter: "https://buy.stripe.com/7sY5kD9Uyebn9pz4y9bbG00",
+      champion: "https://buy.stripe.com/5kQ6oHgiW0kx9pze8JbbG01",
+      legend: "https://buy.stripe.com/6oUeVdgiWc3ffNX3u5bbG02"
+    }
+  };
 </script>
 <script>
   (function () {
-    var base = (window.ASHFALL_CONFIG && window.ASHFALL_CONFIG.paymentsBase) || "";
+    var config = window.ASHFALL_CONFIG || {};
+    var base = config.paymentsBase || "";
+    var links = config.links || {};
 
-    // Tier buttons post to the payments service, which opens Stripe
-    // Checkout. Until the service address is set, the click only
-    // explains that support is not open yet.
+    // Tier buttons go straight to that tier's Stripe Payment Link.
+    // The payments service path and the not open yet note remain only
+    // as a fallback for a tier with no link configured.
     document.querySelectorAll("form.checkout-form").forEach(function (form) {
+      var tier = form.getAttribute("data-tier") || "";
       var hidden = document.createElement("input");
       hidden.type = "hidden";
       hidden.name = "tier";
-      hidden.value = form.getAttribute("data-tier") || "";
+      hidden.value = tier;
       form.appendChild(hidden);
       form.addEventListener("submit", function (event) {
+        var link = links[tier];
+        if (link) {
+          event.preventDefault();
+          window.location.assign(link);
+          return;
+        }
         if (!base) {
           event.preventDefault();
           var note = document.getElementById("support-note");
@@ -754,6 +770,12 @@
         form.action = base + "/api/checkout";
       });
     });
+
+    // The Start Now give action points at the Supporter payment link.
+    var give = document.getElementById("give-monthly");
+    if (give && links.supporter) {
+      give.href = links.supporter;
+    }
 
     // Contributor wall: active contributors first, past contributors
     // below, each with the picture and name from their linked profile.
