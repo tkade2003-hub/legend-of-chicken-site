@@ -70,40 +70,31 @@
   .brand b{color:var(--embersoft);font-weight:700;}
 
   /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr 0.95fr;min-height:600px;}
-  .hero::after{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(60% 80% at 78% 40%,rgba(255,122,47,0.14),transparent 60%),
-               linear-gradient(90deg,rgba(5,4,4,0.55),transparent 65%);
+  .hero{position:relative;min-height:620px;display:flex;background:#0a0605 url("assets/hero.webp") center/cover no-repeat;}
+  .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+  .hero-bg img,.hero-bg video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
   }
-  .hero-copy{position:relative;z-index:2;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:22px;}
-  .hero-copy h1{font-size:4.4rem;font-weight:700;}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(60% 80% at 78% 40%,rgba(255,122,47,0.14),transparent 60%),
+               linear-gradient(90deg,rgba(5,4,4,0.74),rgba(5,4,4,0.28) 58%,rgba(5,4,4,0.05)),
+               linear-gradient(0deg,rgba(5,4,4,0.6),transparent 46%);
+  }
+  .hero-copy{position:relative;z-index:2;padding:64px 48px;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:700px;}
+  .hero-copy h1{font-size:4.4rem;font-weight:700;text-shadow:0 2px 26px rgba(0,0,0,0.55);}
   .hero-copy h1 em{font-style:normal;color:var(--embersoft);}
-  .hero-copy p{color:#ddd3c4;max-width:480px;font-size:1.06rem;}
+  .hero-copy p{color:#ece2d2;max-width:520px;font-size:1.06rem;text-shadow:0 1px 14px rgba(0,0,0,0.6);}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
   .hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
   .badge{
     font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);
     border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;
   }
-  .hero-media{position:relative;z-index:2;padding:18px;display:flex;}
-  .hero-media .frame{
-    position:relative;flex:1;border-radius:14px;overflow:hidden;background:#0a0605;min-height:420px;
-  }
-  .hero-media video{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  }
+  .hero .badge{background:rgba(5,4,4,0.42);color:#d8cec0;}
 
   /* gameplay */
-  .gameplay{display:grid;grid-template-columns:1fr 1fr;gap:0;}
-  .video-card{position:relative;min-height:420px;}
-  .video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,4,4,0.75));}
-  .video-cap{
-    position:absolute;z-index:2;left:22px;bottom:18px;right:22px;
-    font-family:ui-monospace,Menlo,monospace;font-size:0.7rem;letter-spacing:0.24em;
-    text-transform:uppercase;color:var(--embersoft);
-  }
+  .gameplay{display:grid;grid-template-columns:1fr;gap:0;}
   .feat{padding:44px 44px 38px;}
   .feat h2{font-size:2.6rem;font-weight:700;margin:10px 0 14px;}
   .feat-lead{color:var(--dim);font-size:0.98rem;margin-bottom:20px;max-width:480px;}
@@ -321,12 +312,10 @@
   footer p{margin-top:5px;}
 
   @media (max-width:900px){
-    .hero{grid-template-columns:1fr;min-height:0;}
-    .hero-copy{padding:40px 26px 8px;}
+    .hero{min-height:0;}
+    .hero-copy{padding:44px 26px 48px;min-height:520px;max-width:none;}
     .hero-copy h1{font-size:2.9rem;}
-    .hero-media .frame{min-height:300px;}
     .gameplay{grid-template-columns:1fr;}
-    .video-card{min-height:300px;}
     .feat{padding:32px 26px;}
     .loot-cards{grid-template-columns:1fr;padding:22px 22px 56px;gap:44px;}
     .loot-head{padding:32px 26px 0;}
@@ -365,6 +354,12 @@
   </div>
 
   <section class="panel hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero.webp" alt="">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp">
+        <source src="assets/hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-copy">
       <span class="eyebrow">Ashfall, a VR dark fantasy RPG</span>
       <h1>Help us build <em>our game</em> and quit our 9 to 5</h1>
@@ -380,21 +375,9 @@
         <span class="badge">Community funded</span>
       </div>
     </div>
-    <div class="hero-media">
-      <div class="frame">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp"
-          aria-label="Ashfall hero film: a burning blade raised over a ruined world under a fel green sky">
-          <source src="assets/hero-loop.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
   </section>
 
   <section class="panel gameplay" id="gameplay">
-    <div class="video-card">
-      <img src="assets/vista-reach.webp" alt="The Ashen Reach: floating ruins and a fel green vortex over a burning city">
-      <span class="video-cap">The Ashen Reach, from inside the headset</span>
-    </div>
     <div class="feat">
       <span class="eyebrow">How it plays</span>
       <h2>Gameplay features</h2>
