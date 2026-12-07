@@ -119,9 +119,9 @@
   .feat h2{font-size:2.6rem;font-weight:700;margin:10px 0 14px;}
   .feat-lead{color:var(--dim);font-size:0.98rem;margin-bottom:20px;max-width:480px;}
   .feat ul{list-style:none;}
-  .feat li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:14px 1fr;gap:12px;}
+  .feat li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;}
   .feat li:first-child{border-top:none;padding-top:2px;}
-  .feat li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px;}
+  .feat li img{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;}
   .feat h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.02rem;letter-spacing:0.05em;font-weight:600;}
   .feat p{color:var(--dim);font-size:0.94rem;}
 
@@ -129,8 +129,8 @@
   .loot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:40px 44px 6px;flex-wrap:wrap;}
   .loot-head h2{font-size:3rem;font-weight:700;}
   .loot-head p{color:var(--dim);max-width:420px;font-size:0.98rem;}
-  /* loot showcase: one full width stage holding the two named treasures */
-  .loot-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;padding:30px 34px 64px;}
+  /* loot showcase: one full width stage holding the three named treasures */
+  .loot-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:30px 34px 64px;}
   .loot-card{
     border-radius:16px;display:flex;flex-direction:column;position:relative;
     background:rgba(255,255,255,0.015);border:1px solid var(--line);
@@ -381,12 +381,12 @@
       <h2>Gameplay features</h2>
       <p class="feat-lead">Every gamer learns one rule sooner or later: never cross the chickens. Ours took it to heart. Cross one and the whole flock descends, feathers first, and in this game that unstoppable swarm fights for you.</p>
       <ul>
-        <li><div><h3>Auto battling chickens</h3><p>Your chickens fight bravely without you tapping a thing. You lead, they charge.</p></div></li>
-        <li><div><h3>Loot and equipment</h3><p>Every victory drops gear. Suit up your flock and watch the numbers climb.</p></div></li>
-        <li><div><h3>Talent tree</h3><p>Spend points to shape how each chicken grows, from sturdy tanks to mighty strikers.</p></div></li>
-        <li><div><h3>Boss fights</h3><p>Stages end with bosses that test your build, your gear, and your nerve.</p></div></li>
-        <li><div><h3>Offline earnings</h3><p>The flock keeps working while you are away. Come back to a pile of rewards.</p></div></li>
-        <li><div><h3>Gold Rush and Boss Rush</h3><p>Gold Rush is a timed scramble for bonus coins. Boss Rush throws the biggest fights at you, back to back, for the biggest rewards.</p></div></li>
+        <li><img src="assets/feature-autobattle.webp" alt="The flock charging into battle on its own"><div><h3>Auto battling chickens</h3><p>Your chickens fight bravely without you tapping a thing. You lead, they charge.</p></div></li>
+        <li><img src="assets/feature-loot.webp" alt="A chest spilling over with dropped loot and gear"><div><h3>Loot and equipment</h3><p>Every victory drops gear. Suit up your flock and watch the numbers climb.</p></div></li>
+        <li><img src="assets/feature-talent.webp" alt="A glowing talent tree with a chicken at its base"><div><h3>Talent tree</h3><p>Spend points to shape how each chicken grows, from sturdy tanks to mighty strikers.</p></div></li>
+        <li><img src="assets/feature-boss.webp" alt="A giant boss looming over one small brave chicken"><div><h3>Boss fights</h3><p>Stages end with bosses that test your build, your gear, and your nerve.</p></div></li>
+        <li><img src="assets/feature-offline.webp" alt="Chickens asleep in the coop while rewards pile up"><div><h3>Offline earnings</h3><p>The flock keeps working while you are away. Come back to a pile of rewards.</p></div></li>
+        <li><img src="assets/feature-rush.webp" alt="A timed scramble for gold with a boss looming behind"><div><h3>Gold Rush and Boss Rush</h3><p>Gold Rush is a timed scramble for bonus coins. Boss Rush throws the biggest fights at you, back to back, for the biggest rewards.</p></div></li>
       </ul>
     </div>
   </section>
@@ -397,7 +397,7 @@
         <span class="eyebrow">Fresh from the boss</span>
         <h2>Legendary loot</h2>
       </div>
-      <p>Gear is the heart of the grind. Every victory drops something, and the best of it comes from the biggest fights. Two treasures stand above the rest, so rare the flock named them, and both are reserved for our earliest supporters.</p>
+      <p>Gear is the heart of the grind. Every victory drops something, and the best of it comes from the biggest fights. Three treasures stand above the rest, so rare the flock named them, and all three are reserved for our earliest supporters.</p>
     </div>
     <div class="loot-cards">
       <article class="loot-card rarity-legendary">
@@ -449,6 +449,31 @@
           </div>
         </div>
         <p class="unique-float"><b>Stand Together:</b> the flock behind it takes half damage.</p>
+      </article>
+      <article class="loot-card rarity-mythic">
+        <div class="loot-frame">
+          <span class="exclusive">Early Supporter Exclusive</span>
+          <img src="assets/helmet-2d.webp" alt="Ember Crown, a mythic helmet crowned in gold with a burning red gem">
+        </div>
+        <div class="loot-card-body">
+          <span class="rarity">Mythic</span>
+          <h3>Ember Crown, Helm of the First Flame</h3>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Defense</span><span class="stat-value">85</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">40</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:40%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">65</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:65%"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="unique-float"><b>Ember Crown:</b> bosses burn for a share of their health every turn.</p>
       </article>
     </div>
   </section>
@@ -531,7 +556,7 @@
     <p class="lead">Pick a level that feels right. Every level comes with our gratitude and a community that is glad you are here.</p>
     <div class="tiers">
       <div class="tier">
-        <div class="tier-art"><img src="assets/egg-2d.webp" alt="A golden egg resting on a small nest of coins"></div>
+        <div class="tier-art"><img src="assets/chickens.png" alt="A proud flock of chickens ready for adventure"></div>
         <h3>Supporter</h3>
         <div class="price">$1</div>
         <div class="per">One dollar a month</div>
@@ -551,7 +576,7 @@
         </form>
       </div>
       <div class="tier">
-        <div class="tier-art"><img src="assets/knight-2d.webp" alt="A heroic armored chicken knight holding a sword and shield"></div>
+        <div class="tier-art"><img src="assets/tier-legend.webp" alt="A golden statue of a proud chicken on a pedestal"></div>
         <h3>Legend</h3>
         <div class="price">$25</div>
         <div class="per">Twenty five dollars a month</div>
@@ -625,10 +650,10 @@
 
   <section class="panel start">
     <div class="start-view">
-      <model-viewer src="assets/chicken-knight.glb" poster="assets/knight-2d.webp"
-        alt="A heroic armored chicken knight holding a sword and shield"
+      <model-viewer src="assets/chicken-knight.glb" poster="assets/start-sunrise.webp"
+        alt="The flock marching together toward a golden sunrise"
         auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
-        data-fallback="assets/knight-2d.webp"></model-viewer>
+        data-fallback="assets/start-sunrise.webp"></model-viewer>
     </div>
     <div class="start-copy">
       <span class="eyebrow">The flock is waiting</span>
