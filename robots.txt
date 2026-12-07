@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tkade2003-hub.github.io/legend-of-chicken-site/sitemap.xml
