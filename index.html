@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legend of Chicken</title>
+<meta name="description" content="Legend of Chicken is a cozy idle RPG built in the open. One dollar helps us quit our 9 to 5 and build our game full time.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --bg:#04060c;
+    --panel:rgba(255,255,255,0.025);
+    --line:rgba(255,255,255,0.14);
+    --ink:#f4f1e8;
+    --dim:#a9a294;
+    --gold:#e8a93d;
+    --goldsoft:#f5c86b;
+    --golddeep:#9c6b14;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Archivo',Arial,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .page{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:26px 20px 60px;}
+  .meta{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;letter-spacing:0.18em;
+    color:var(--dim);text-transform:uppercase;padding:0 6px 14px;
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    margin-bottom:22px;
+    overflow:hidden;
+    position:relative;
+  }
+  h1,h2,.display{font-family:'Oswald','Archivo',sans-serif;text-transform:uppercase;line-height:0.98;letter-spacing:0.01em;}
+  .eyebrow{
+    font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;letter-spacing:0.28em;
+    text-transform:uppercase;color:var(--goldsoft);
+  }
+  .btn{
+    display:inline-block;text-decoration:none;font-family:'Oswald',sans-serif;
+    text-transform:uppercase;letter-spacing:0.08em;font-weight:600;
+    padding:14px 30px;border-radius:999px;font-size:1rem;text-align:center;
+  }
+  .btngold{
+    background:linear-gradient(180deg,var(--goldsoft),var(--gold));
+    color:#23180a;box-shadow:0 8px 28px rgba(232,169,61,0.35);
+  }
+  .btngold:hover{background:linear-gradient(180deg,#ffd98c,var(--goldsoft));}
+  .btnghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,0.03);}
+  .btnghost:hover{border-color:var(--goldsoft);color:var(--goldsoft);}
+  model-viewer{width:100%;background:transparent;--poster-color:transparent;}
+  .fallback{position:relative;margin:0;background:radial-gradient(70% 60% at 50% 42%,rgba(232,169,61,0.10),transparent 70%),#070a14;}
+  .fallback img{width:100%;height:100%;object-fit:contain;display:block;}
+  .pending{
+    position:absolute;left:14px;bottom:14px;
+    font-family:ui-monospace,Menlo,monospace;font-size:0.66rem;letter-spacing:0.22em;
+    text-transform:uppercase;color:var(--goldsoft);
+    border:1px solid rgba(245,200,107,0.45);border-radius:999px;padding:6px 12px;
+    background:rgba(4,6,12,0.72);
+  }
+
+  /* header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:16px 22px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);}
+  .brand img{width:40px;height:40px;border-radius:11px;}
+  .brand span{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:0.14em;font-size:1rem;text-transform:uppercase;}
+  .brand b{color:var(--goldsoft);font-weight:700;}
+  nav{display:flex;gap:22px;flex-wrap:wrap;}
+  nav a{
+    text-decoration:none;color:var(--dim);font-size:0.8rem;font-weight:600;
+    letter-spacing:0.16em;text-transform:uppercase;
+  }
+  nav a:hover{color:var(--goldsoft);}
+  .topbar .btn{padding:10px 22px;font-size:0.85rem;}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr 0.95fr;min-height:600px;}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:url('assets/hero.webp') center/cover no-repeat;
+    opacity:0.20;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 80% at 78% 40%,rgba(232,169,61,0.16),transparent 60%),
+               linear-gradient(90deg,rgba(4,6,12,0.55),transparent 65%);
+  }
+  .hero-copy{position:relative;z-index:2;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:22px;}
+  .hero-copy h1{font-size:4.4rem;font-weight:700;}
+  .hero-copy h1 em{font-style:normal;color:var(--goldsoft);}
+  .hero-copy p{color:#d8d2c2;max-width:480px;font-size:1.06rem;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+  .badge{
+    font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;
+  }
+  a.badge:hover{color:var(--goldsoft);border-color:var(--goldsoft);}
+  .hero-view{position:relative;z-index:2;display:flex;align-items:stretch;padding:18px;}
+  .hero-view model-viewer,.hero-view .fallback{flex:1;height:560px;}
+  .hero-view .fallback img{border-radius:14px;}
+
+  /* gameplay */
+  .gameplay{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .video-card{position:relative;min-height:420px;}
+  .video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,6,12,0.75));}
+  .playdisc{
+    position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:92px;height:92px;border-radius:50%;
+    background:linear-gradient(180deg,var(--goldsoft),var(--gold));
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+    box-shadow:0 12px 40px rgba(232,169,61,0.45);
+  }
+  .playdisc::before{
+    content:"";border-left:26px solid #23180a;border-top:16px solid transparent;
+    border-bottom:16px solid transparent;margin-left:7px;
+  }
+  .video-cap{
+    position:absolute;z-index:2;left:22px;bottom:18px;right:22px;
+    font-family:ui-monospace,Menlo,monospace;font-size:0.7rem;letter-spacing:0.24em;
+    text-transform:uppercase;color:var(--goldsoft);
+  }
+  .feat{padding:44px 44px 38px;}
+  .feat h2{font-size:2.6rem;font-weight:700;margin:10px 0 14px;}
+  .feat-lead{color:var(--dim);font-size:0.98rem;margin-bottom:20px;max-width:480px;}
+  .feat ul{list-style:none;}
+  .feat li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:14px 1fr;gap:12px;}
+  .feat li:first-child{border-top:none;padding-top:2px;}
+  .feat li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px;}
+  .feat h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.02rem;letter-spacing:0.05em;font-weight:600;}
+  .feat p{color:var(--dim);font-size:0.94rem;}
+
+  /* loot showcase */
+  .loot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:40px 44px 6px;flex-wrap:wrap;}
+  .loot-head h2{font-size:3rem;font-weight:700;}
+  .loot-head p{color:var(--dim);max-width:420px;font-size:0.98rem;}
+  .loot-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px;}
+  .item{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:radial-gradient(70% 55% at 50% 34%,rgba(232,169,61,0.13),transparent 65%),rgba(255,255,255,0.015);
+    display:flex;flex-direction:column;
+  }
+  .item model-viewer,.item .fallback{height:400px;}
+  .item .fallback img{height:400px;}
+  .item-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+  .item-body h3{font-family:'Oswald',sans-serif;font-size:1.5rem;text-transform:uppercase;font-weight:600;}
+  .item-body p{color:var(--dim);font-size:0.95rem;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--goldsoft);
+    border:1px solid rgba(245,200,107,0.4);border-radius:8px;padding:6px 10px;
+  }
+  .tag{
+    font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--dim);
+  }
+  .tag b{color:var(--ink);}
+
+  /* loot cards: named treasures, color coded by rarity */
+  .loot-cards-head{padding:28px 44px 0;}
+  .loot-cards-head h3{font-family:'Oswald',sans-serif;font-size:1.6rem;text-transform:uppercase;font-weight:600;}
+  .loot-cards-head p{color:var(--dim);font-size:0.95rem;margin-top:4px;}
+  .loot-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:18px 22px 28px;max-width:880px;margin:0 auto;}
+  .loot-card{
+    border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    background:rgba(255,255,255,0.015);border:1px solid var(--line);
+  }
+  .loot-card img{width:100%;aspect-ratio:5/4;object-fit:contain;display:block;background:#070a14;padding:16px;}
+  .loot-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .loot-card-body h3{font-family:'Oswald',sans-serif;font-size:1.35rem;text-transform:uppercase;font-weight:600;line-height:1.15;}
+  .loot-card-body p{color:var(--dim);font-size:0.94rem;}
+  .rarity{
+    font-family:ui-monospace,Menlo,monospace;font-size:0.68rem;letter-spacing:0.22em;
+    text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:6px 12px;
+  }
+  .loot-card.rarity-legendary{
+    border-color:#ff9e2c;
+    box-shadow:0 0 34px rgba(255,158,44,0.30),inset 0 0 26px rgba(255,158,44,0.07);
+  }
+  .loot-card.rarity-legendary .rarity{color:#ffb054;}
+  .loot-card.rarity-mythic{
+    border-color:#ff4d4d;
+    box-shadow:0 0 34px rgba(255,77,77,0.30),inset 0 0 26px rgba(255,77,77,0.07);
+  }
+  .loot-card.rarity-mythic .rarity{color:#ff6b6b;}
+
+  /* loot card stats, in the reference showcase style */
+  .stats{display:flex;flex-direction:column;gap:11px;width:100%;}
+  .stat-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:ui-monospace,Menlo,monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  }
+  .stat-label{color:var(--dim);}
+  .stat-value{color:var(--ink);font-weight:700;}
+  .stat-bar{height:6px;border-radius:999px;background:rgba(255,255,255,0.10);overflow:hidden;margin-top:5px;}
+  .stat-fill{height:100%;border-radius:999px;}
+  .rarity-legendary .stat-fill{background:linear-gradient(90deg,#ff9e2c,#ffc46b);}
+  .rarity-mythic .stat-fill{background:linear-gradient(90deg,#ff4d4d,#ff8585);}
+  .unique{border-top:1px solid var(--line);padding-top:11px;color:var(--dim);font-size:0.92rem;width:100%;}
+  .unique b{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}
+  .rarity-legendary .unique b{color:#ffb054;}
+  .rarity-mythic .unique b{color:#ff6b6b;}
+
+  /* statement */
+  .statement{padding:74px 60px;text-align:center;}
+  .statement p{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:2.5rem;line-height:1.22;max-width:980px;margin:0 auto;
+  }
+  .statement .coin{
+    display:inline-block;width:0.82em;height:0.82em;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#ffe3a1,var(--gold) 60%,var(--golddeep));
+    vertical-align:-0.08em;margin:0 0.08em;
+    box-shadow:inset 0 0 0 3px rgba(35,24,10,0.25);
+  }
+  .statement em{font-style:normal;color:var(--goldsoft);}
+
+  /* gold */
+  .gold-head{text-align:center;padding:42px 30px 0;}
+  .gold-head h2{font-size:3rem;font-weight:700;margin-top:10px;}
+  .gold-stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:10px;padding:10px 34px 6px;}
+  .gold-view{position:relative;}
+  .gold-view::before{
+    content:"";position:absolute;inset:8% 4%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(232,169,61,0.22),transparent 70%);
+  }
+  .gold-view model-viewer,.gold-view .fallback{height:430px;position:relative;}
+  .gold-view .fallback img{border-radius:14px;}
+  .callouts{display:flex;flex-direction:column;gap:26px;padding:20px 6px;}
+  .callout h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1rem;letter-spacing:0.06em;font-weight:600;color:var(--goldsoft);}
+  .callout p{color:var(--dim);font-size:0.92rem;margin-top:3px;}
+  .callouts.right{text-align:right;}
+  .gold-note{
+    text-align:center;color:var(--dim);font-size:0.92rem;max-width:720px;
+    margin:0 auto;padding:6px 30px 40px;
+  }
+  .gold-note b{color:var(--ink);}
+
+  /* generic sections */
+  .section{padding:46px 44px;}
+  .section h2{font-size:2.6rem;font-weight:700;margin:10px 0 12px;}
+  .section .lead{color:var(--dim);max-width:640px;margin-bottom:30px;font-size:1rem;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .card{
+    border:1px solid var(--line);border-radius:14px;padding:24px;
+    background:rgba(255,255,255,0.015);
+  }
+  .card h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.08rem;font-weight:600;letter-spacing:0.04em;margin-bottom:8px;}
+  .card p{color:var(--dim);font-size:0.94rem;}
+
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .tier{
+    border:1px solid var(--line);border-radius:16px;padding:30px 26px;text-align:center;
+    background:radial-gradient(80% 50% at 50% 0%,rgba(232,169,61,0.10),transparent 65%),rgba(255,255,255,0.015);
+    display:flex;flex-direction:column;gap:10px;align-items:center;
+  }
+  .tier h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.3rem;font-weight:600;letter-spacing:0.06em;}
+  .tier .price{font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--goldsoft);line-height:1;}
+  .tier .per{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--dim);}
+  .tier p{color:var(--dim);font-size:0.94rem;}
+  .tier .btn{margin-top:8px;}
+  .support-note{color:var(--dim);font-size:0.92rem;margin-top:18px;text-align:center;}
+
+  /* contributor wall */
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+  .person{
+    display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+    border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-decoration:none;
+    background:rgba(255,255,255,0.015);color:var(--ink);
+  }
+  .person:hover{border-color:var(--goldsoft);}
+  .person img{width:64px;height:64px;border-radius:50%;object-fit:cover;}
+  .avatar-fallback{
+    width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,var(--goldsoft),var(--gold));color:#23180a;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:1.3rem;
+  }
+  .person-name{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.05em;font-size:1rem;font-weight:600;}
+  .person-kind{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--dim);}
+  .wall-sub{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.15rem;font-weight:600;margin:32px 0 14px;}
+  .wall-empty{color:var(--dim);font-size:0.98rem;border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;}
+
+  /* contribute */
+  .contribute{display:grid;grid-template-columns:1fr 1fr;}
+  .contribute .imgwrap{position:relative;min-height:340px;background:radial-gradient(70% 60% at 50% 50%,rgba(232,169,61,0.08),transparent 70%),rgba(255,255,255,0.015);}
+  .contribute .imgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:26px;}
+  .contribute .copy{padding:44px;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:flex-start;}
+  .contribute h2{font-size:2.6rem;font-weight:700;}
+  .contribute p{color:var(--dim);font-size:0.98rem;}
+
+  /* start */
+  .start{display:grid;grid-template-columns:0.95fr 1.05fr;align-items:stretch;}
+  .start-view{padding:18px;display:flex;}
+  .start-view model-viewer,.start-view .fallback{flex:1;height:460px;}
+  .start-view .fallback img{border-radius:14px;}
+  .start-copy{padding:52px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:flex-start;}
+  .start-copy h2{font-size:3.4rem;font-weight:700;}
+  .start-copy p{color:var(--dim);max-width:460px;}
+  .start-cta{display:flex;gap:14px;flex-wrap:wrap;}
+
+  footer{
+    text-align:center;color:var(--dim);padding:26px 10px 6px;font-size:0.92rem;
+  }
+  footer img{width:48px;height:48px;border-radius:13px;margin:0 auto 10px;display:block;}
+  footer a{color:var(--goldsoft);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer p{margin-top:5px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:0;}
+    .hero-copy{padding:40px 26px 8px;}
+    .hero-copy h1{font-size:2.9rem;}
+    .hero-view model-viewer,.hero-view .fallback{height:400px;}
+    .gameplay{grid-template-columns:1fr;}
+    .video-card{min-height:300px;}
+    .feat{padding:32px 26px;}
+    .loot-grid{grid-template-columns:1fr;}
+    .loot-cards{grid-template-columns:1fr;padding:16px 22px 24px;}
+    .loot-cards-head{padding:24px 26px 0;}
+    .loot-head{padding:32px 26px 0;}
+    .loot-head h2{font-size:2.3rem;}
+    .statement{padding:48px 26px;}
+    .statement p{font-size:1.55rem;}
+    .gold-stage{grid-template-columns:1fr;padding:6px 22px;}
+    .gold-view{order:-1;}
+    .gold-view model-viewer,.gold-view .fallback{height:320px;}
+    .callouts.right{text-align:left;}
+    .section{padding:36px 26px;}
+    .tiers{grid-template-columns:1fr;}
+    .contribute{grid-template-columns:1fr;}
+    .contribute .imgwrap{min-height:240px;}
+    .contribute .copy{padding:32px 26px;}
+    .start{grid-template-columns:1fr;}
+    .start-view model-viewer,.start-view .fallback{height:360px;}
+    .start-copy{padding:34px 26px 40px;}
+    .start-copy h2{font-size:2.5rem;}
+    .page{padding:18px 12px 44px;}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="page">
+
+  <div class="meta">
+    <span>// Main page</span>
+    <span>Open source idle RPG</span>
+    <span>Desktop and mobile</span>
+  </div>
+
+  <div class="panel">
+    <div class="topbar">
+      <a class="brand" href="https://github.com/tkade2003-hub/LegendOfChicken">
+        <img src="assets/icon.png" alt="Legend of Chicken icon">
+        <span>Legend <b>of</b> Chicken</span>
+      </a>
+      <nav>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#loot">Loot</a>
+        <a href="#gold">Gold</a>
+        <a href="#sponsor">Sponsor</a>
+        <a href="#contributors">Wall</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <a class="btn btngold" href="https://legend-of-chicken.vercel.app/">Play</a>
+    </div>
+  </div>
+
+  <section class="panel hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Legend of Chicken</span>
+      <h1>Help us build <em>our game</em> and quit our 9 to 5</h1>
+      <p>One dollar a month helps us quit our 9 to 5 and build Legend of Chicken full time, together. It is a cozy idle RPG about brave chickens, big loot, and bigger bosses, built in the open and growing one sponsor, one contributor, and one dollar at a time. They look harmless enough. Peck one, and the whole flock answers.</p>
+      <div class="hero-cta">
+        <a class="btn btngold" href="https://legend-of-chicken.vercel.app/">Play now for free</a>
+        <a class="btn btnghost" href="#sponsor">Sponsor for $1</a>
+      </div>
+      <div class="hero-badges">
+        <a class="badge" href="https://github.com/tkade2003-hub/LegendOfChicken">Open source</a>
+        <span class="badge">Idle RPG</span>
+        <span class="badge">Runs in your browser</span>
+      </div>
+    </div>
+    <div class="hero-view">
+      <model-viewer src="assets/chicken-knight.glb" poster="assets/knight-2d.webp"
+        alt="A heroic armored chicken knight holding a sword and shield"
+        auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
+        data-fallback="assets/knight-2d.webp"></model-viewer>
+    </div>
+  </section>
+
+  <section class="panel gameplay" id="gameplay">
+    <div class="video-card">
+      <img src="assets/battleground.png" alt="The battleground where the flock fights wave after wave of enemies">
+      <a class="playdisc" href="https://legend-of-chicken.vercel.app/" aria-label="Play Legend of Chicken in your browser"></a>
+      <span class="video-cap">The flock in battle · Play in your browser</span>
+    </div>
+    <div class="feat">
+      <span class="eyebrow">How it plays</span>
+      <h2>Gameplay features</h2>
+      <p class="feat-lead">Every gamer learns one rule sooner or later: never cross the chickens. Ours took it to heart. Cross one and the whole flock descends, feathers first, and in this game that unstoppable swarm fights for you.</p>
+      <ul>
+        <li><div><h3>Auto battling chickens</h3><p>Your chickens fight bravely without you tapping a thing. You lead, they charge.</p></div></li>
+        <li><div><h3>Loot and equipment</h3><p>Every victory drops gear. Suit up your flock and watch the numbers climb.</p></div></li>
+        <li><div><h3>Talent tree</h3><p>Spend points to shape how each chicken grows, from sturdy tanks to mighty strikers.</p></div></li>
+        <li><div><h3>Boss fights</h3><p>Stages end with bosses that test your build, your gear, and your nerve.</p></div></li>
+        <li><div><h3>Offline earnings</h3><p>The flock keeps working while you are away. Come back to a pile of rewards.</p></div></li>
+        <li><div><h3>Gold Rush and Boss Rush</h3><p>Gold Rush is a timed scramble for bonus coins. Boss Rush throws the biggest fights at you, back to back, for the biggest rewards.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="loot">
+    <div class="loot-head">
+      <div>
+        <span class="eyebrow">Fresh from the boss</span>
+        <h2>Legendary loot</h2>
+      </div>
+      <p>Gear is the heart of the grind. Every victory drops something, and the best of it comes from the biggest fights. Drag the renders to turn them around.</p>
+    </div>
+    <div class="loot-grid">
+      <article class="item">
+        <model-viewer src="assets/golden-sword.glb"
+          alt="An ornate golden sword, the kind of gear that drops from boss fights"
+          auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
+          data-fallback="assets/sword-2d.webp"></model-viewer>
+        <div class="item-body">
+          <h3>Golden sword</h3>
+          <p>The kind of blade a boss drops when the flock finally takes it down. Equip it and watch the numbers climb.</p>
+          <div class="chips">
+            <span class="chip">Boss drop</span>
+            <span class="chip">Any chicken can equip</span>
+            <span class="chip">Numbers go up</span>
+          </div>
+          <span class="tag">Found in the game · <b>never sold</b></span>
+          <a class="btn btngold" href="https://legend-of-chicken.vercel.app/">Play and loot it</a>
+        </div>
+      </article>
+      <article class="item">
+        <model-viewer src="assets/chicken-shield.glb"
+          alt="A round embossed shield with a chicken emblem"
+          auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
+          data-fallback="assets/shield-2d.webp"></model-viewer>
+        <div class="item-body">
+          <h3>Chicken crest shield</h3>
+          <p>A sturdy shield stamped with the flock crest. It keeps your front line standing through the late stages.</p>
+          <div class="chips">
+            <span class="chip">Boss drop</span>
+            <span class="chip">Keeps the flock standing</span>
+            <span class="chip">Numbers go up</span>
+          </div>
+          <span class="tag">Found in the game · <b>never sold</b></span>
+          <a class="btn btngold" href="https://legend-of-chicken.vercel.app/">Play and loot it</a>
+        </div>
+      </article>
+    </div>
+    <div class="loot-cards-head">
+      <h3>Treasures with names</h3>
+      <p>Some drops are so rare the flock names them. These are the two every chicken knows by heart.</p>
+    </div>
+    <div class="loot-cards">
+      <article class="loot-card rarity-legendary">
+        <img src="assets/loot-dawnbreak.webp" alt="Dawnbreak, a golden sword wreathed in light">
+        <div class="loot-card-body">
+          <span class="rarity">Legendary</span>
+          <h3>Dawnbreak, Blade of the First Rooster</h3>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">92</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:92%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Speed</span><span class="stat-value">55</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:55%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">20</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:20%"></div></div>
+            </div>
+          </div>
+          <p class="unique"><b>First Light:</b> the first strike of every wave hits twice.</p>
+        </div>
+      </article>
+      <article class="loot-card rarity-mythic">
+        <img src="assets/loot-aegis.webp" alt="Aegis of the Unbroken Flock, a great shield stamped with the flock crest">
+        <div class="loot-card-body">
+          <span class="rarity">Mythic</span>
+          <h3>Aegis of the Unbroken Flock</h3>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Defense</span><span class="stat-value">100</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">25</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:25%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">50</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div>
+            </div>
+          </div>
+          <p class="unique"><b>Stand Together:</b> the flock behind it takes half damage.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel statement">
+    <p>Legend of Chicken <span class="coin"></span> is a cozy idle RPG built in the open, where <em>brave chickens</em> battle, loot, and take down bosses while you make the calls that matter <span class="coin"></span></p>
+  </section>
+
+  <section class="panel" id="gold">
+    <div class="gold-head">
+      <span class="eyebrow">The flock treasury</span>
+      <h2>Gold of the flock</h2>
+    </div>
+    <div class="gold-stage">
+      <div class="callouts">
+        <div class="callout">
+          <h3>Gold Rush</h3>
+          <p>A timed scramble for bonus coins, over in a flash.</p>
+        </div>
+        <div class="callout">
+          <h3>Boss Rush</h3>
+          <p>The biggest fights, back to back, for the biggest rewards.</p>
+        </div>
+        <div class="callout">
+          <h3>Offline earnings</h3>
+          <p>The flock keeps working while you are away. Come back to a pile of rewards.</p>
+        </div>
+      </div>
+      <div class="gold-view">
+        <model-viewer src="assets/golden-egg.glb"
+          alt="A golden egg resting on a small nest of coins"
+          auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
+          data-fallback="assets/egg-2d.webp"></model-viewer>
+      </div>
+      <div class="callouts right">
+        <div class="callout">
+          <h3>Loot on every victory</h3>
+          <p>Every win drops gear and gold for the flock.</p>
+        </div>
+        <div class="callout">
+          <h3>Gear makes numbers climb</h3>
+          <p>Suit up your chickens and watch them grow stronger.</p>
+        </div>
+        <div class="callout">
+          <h3>Earned by playing</h3>
+          <p>Gold is won inside the game. It is never bought, sold, or traded.</p>
+        </div>
+      </div>
+    </div>
+    <p class="gold-note"><b>Plain and simple:</b> Legend of Chicken has no blockchain, no crypto coin, and no items for sale. The gold on this page is the gold your chickens earn while they play.</p>
+  </section>
+
+  <section class="panel section">
+    <span class="eyebrow">Where sponsorship lands</span>
+    <h2>What your dollar does</h2>
+    <p class="lead">Sponsorships go straight into the game. Here is where the money lands, plain and simple.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Development time</h3>
+        <p>Hours are the scarcest resource a small team has. Sponsorships buy us time to design, code, and polish.</p>
+      </div>
+      <div class="card">
+        <h3>Art</h3>
+        <p>New chickens, new enemies, and new stages all begin as art. Your dollar helps the flock look its best.</p>
+      </div>
+      <div class="card">
+        <h3>Sound</h3>
+        <p>Music, battle sounds, and cheerful clucks make the world feel alive. Sponsors help pay for them.</p>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>Software, services, and hardware keep the project running. Small gifts cover small bills, and small bills add up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel section" id="sponsor">
+    <span class="eyebrow">Sponsor the dream</span>
+    <h2>Pick your level</h2>
+    <p class="lead">Pick a level that feels right. Every level comes with our gratitude and a community that is glad you are here.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Supporter</h3>
+        <div class="price">$1</div>
+        <div class="per">One dollar a month</div>
+        <p>You keep the lights on and the flock fed. Thank you for believing in a chicken with a dream.</p>
+        <form class="checkout-form" data-tier="supporter" method="post" action="#">
+          <button class="btn btngold" type="submit">Become a Supporter</button>
+        </form>
+      </div>
+      <div class="tier">
+        <h3>Champion</h3>
+        <div class="price">$5</div>
+        <div class="per">Five dollars a month</div>
+        <p>You fund real development time every single month. The flock salutes you, Champion.</p>
+        <form class="checkout-form" data-tier="champion" method="post" action="#">
+          <button class="btn btngold" type="submit">Become a Champion</button>
+        </form>
+      </div>
+      <div class="tier">
+        <h3>Legend</h3>
+        <div class="price">$25</div>
+        <div class="per">Twenty five dollars a month</div>
+        <p>You are the wind beneath the wings of this project. Legends like you turn a side project into a life.</p>
+        <form class="checkout-form" data-tier="legend" method="post" action="#">
+          <button class="btn btngold" type="submit">Become a Legend</button>
+        </form>
+      </div>
+    </div>
+    <p class="support-note" id="support-note" hidden>Online support is not open yet. Our payment page is still being connected, and these buttons will take you to checkout the moment it is live.</p>
+  </section>
+
+  <section class="panel section" id="contributors">
+    <span class="eyebrow">The wall</span>
+    <h2>Our contributors</h2>
+    <p class="lead">Everyone here keeps our flock fed with a monthly gift. After a gift lands, each contributor links a GitHub or LinkedIn profile, and the name and picture from that profile take their place here.</p>
+    <div class="wall" id="wall-active"></div>
+    <h3 class="wall-sub" id="wall-past-title" hidden>Past contributors</h3>
+    <div class="wall" id="wall-past"></div>
+    <p class="wall-empty" id="wall-empty">Our contributor wall is waiting for its first names. Pick a level above and yours could be the first one here.</p>
+  </section>
+
+  <section class="panel contribute" id="contribute">
+    <div class="imgwrap">
+      <img src="assets/chickens.png" alt="A proud flock of chickens ready for adventure">
+    </div>
+    <div class="copy">
+      <span class="eyebrow">Open source</span>
+      <h2>Build it with us</h2>
+      <p>Legend of Chicken is an open source community project, and there is room in the coop for everyone. Developers can shape gameplay systems and squash bugs. Artists can draw chickens, enemies, and whole new stages. Testers can push into the late game and tell us what feels off.</p>
+      <p>Fork the repo, pick a corner you love, and open a pull request. The contributing guide walks you through every step.</p>
+      <a class="btn btngold" href="https://github.com/tkade2003-hub/LegendOfChicken">Join on GitHub</a>
+    </div>
+  </section>
+
+  <section class="panel section">
+    <span class="eyebrow">Roadmap</span>
+    <h2>Where the flock goes next</h2>
+    <p class="lead">The flock has plans. Here is where the journey goes next.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Summoning rework</h3>
+        <p>New ways to call rare and mighty chickens to the flock.</p>
+      </div>
+      <div class="card">
+        <h3>Daily and weekly quests</h3>
+        <p>Fresh goals every day and every week, with rewards worth chasing.</p>
+      </div>
+      <div class="card">
+        <h3>Achievements</h3>
+        <p>Milestones that celebrate every victory, big and small.</p>
+      </div>
+      <div class="card">
+        <h3>New stage themes</h3>
+        <p>Sunny farms, moonlit coops, and lands the flock has never seen.</p>
+      </div>
+      <div class="card">
+        <h3>More chickens and gear</h3>
+        <p>New faces for the flock and new loot to hunt, equip, and show off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel start">
+    <div class="start-view">
+      <model-viewer src="assets/chicken-knight.glb" poster="assets/knight-2d.webp"
+        alt="A heroic armored chicken knight holding a sword and shield"
+        auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
+        data-fallback="assets/knight-2d.webp"></model-viewer>
+    </div>
+    <div class="start-copy">
+      <span class="eyebrow">The flock is waiting</span>
+      <h2>Start now</h2>
+      <p>The game runs right in your browser. No downloads and no account. Play free today, sponsor for a dollar if you can, or roll up your sleeves and help build it. Every road leads the same place: a small game, made with love, by a community that believes in it.</p>
+      <div class="start-cta">
+        <a class="btn btngold" href="https://legend-of-chicken.vercel.app/">Play the game</a>
+        <a class="btn btnghost" href="#sponsor">Give $1 a month</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="assets/icon.png" alt="Legend of Chicken icon">
+    <p><a href="https://github.com/tkade2003-hub/LegendOfChicken">Legend of Chicken on GitHub</a></p>
+    <p>Built in the open, with love, by our team and the flock.</p>
+  </footer>
+
+</div>
+
+<script>
+  // Starfield: a fixed canvas of small still stars behind every panel.
+  (function () {
+    var c = document.getElementById('stars'), x = c.getContext('2d');
+    function draw() {
+      c.width = innerWidth; c.height = innerHeight;
+      var n = Math.min(320, Math.floor(innerWidth * innerHeight / 6500));
+      for (var i = 0; i < n; i++) {
+        var r = Math.random() * 1.3 + 0.3;
+        x.globalAlpha = 0.25 + Math.random() * 0.65;
+        x.fillStyle = Math.random() < 0.12 ? '#f5c86b' : '#ffffff';
+        x.beginPath();
+        x.arc(Math.random() * c.width, Math.random() * c.height, r, 0, 7);
+        x.fill();
+      }
+      x.globalAlpha = 1;
+    }
+    draw();
+    addEventListener('resize', draw);
+  })();
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+  // If the CDN copy of model-viewer cannot load, fall back to the vendored copy.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!customElements.get('model-viewer')) {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'assets/model-viewer.min.js';
+        document.head.appendChild(s);
+      }
+    }, 1200);
+  });
+  // If a model file is missing, swap the viewer for its fallback art with a
+  // clear staged preview badge, so the slot never renders blank.
+  document.querySelectorAll('model-viewer').forEach(function (mv) {
+    var done = false;
+    mv.addEventListener('load', function () { done = true; });
+    function swap() {
+      if (done || !mv.isConnected) return;
+      var fig = document.createElement('figure');
+      fig.className = 'fallback';
+      var img = document.createElement('img');
+      img.src = mv.getAttribute('data-fallback') || mv.getAttribute('poster') || '';
+      img.alt = mv.getAttribute('alt') || '';
+      var badge = document.createElement('span');
+      badge.className = 'pending';
+      badge.textContent = '3D model preview pending';
+      fig.appendChild(img);
+      fig.appendChild(badge);
+      mv.replaceWith(fig);
+    }
+    mv.addEventListener('error', swap);
+    setTimeout(swap, 9000);
+  });
+</script>
+<script>
+  // Payments service address. Empty while this page is staged: the tier
+  // buttons show their not open yet note and the contributor wall shows
+  // its empty state. At go live, set this to the deployed payments
+  // address (see payments/GO-LIVE.md) and both light up.
+  window.LOC_CONFIG = { paymentsBase: "" };
+</script>
+<script>
+  (function () {
+    var base = (window.LOC_CONFIG && window.LOC_CONFIG.paymentsBase) || "";
+
+    // Tier buttons post to the payments service, which opens Stripe
+    // Checkout. Until the service address is set, the click only
+    // explains that support is not open yet.
+    document.querySelectorAll("form.checkout-form").forEach(function (form) {
+      var hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = "tier";
+      hidden.value = form.getAttribute("data-tier") || "";
+      form.appendChild(hidden);
+      form.addEventListener("submit", function (event) {
+        if (!base) {
+          event.preventDefault();
+          var note = document.getElementById("support-note");
+          if (note) {
+            note.hidden = false;
+            note.scrollIntoView({ block: "nearest" });
+          }
+          return;
+        }
+        form.action = base + "/api/checkout";
+      });
+    });
+
+    // Contributor wall: active contributors first, past contributors
+    // below, each with the picture and name from their linked profile.
+    // Any failure leaves the honest empty state in place.
+    var emptyNote = document.getElementById("wall-empty");
+    if (!base || !emptyNote) return;
+    fetch(base + "/api/contributors")
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var activeCount = renderWall("wall-active", data.active || []);
+        var pastCount = renderWall("wall-past", data.past || []);
+        if (pastCount > 0) {
+          document.getElementById("wall-past-title").hidden = false;
+        }
+        if (activeCount + pastCount > 0) {
+          emptyNote.hidden = true;
+        }
+      })
+      .catch(function () {});
+
+    function renderWall(id, people) {
+      var host = document.getElementById(id);
+      if (!host) return 0;
+      people.forEach(function (person) {
+        var card = document.createElement("a");
+        card.className = "person";
+        card.href = person.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer nofollow ugc";
+        if (person.imageUrl) {
+          var img = document.createElement("img");
+          img.src = person.imageUrl;
+          img.alt = "";
+          card.appendChild(img);
+        } else {
+          var placeholder = document.createElement("span");
+          placeholder.className = "avatar-fallback";
+          placeholder.textContent = person.initials || "LC";
+          card.appendChild(placeholder);
+        }
+        var name = document.createElement("span");
+        name.className = "person-name";
+        name.textContent = person.name;
+        card.appendChild(name);
+        var kind = document.createElement("span");
+        kind.className = "person-kind";
+        kind.textContent = person.kind === "github" ? "GitHub" : "LinkedIn";
+        card.appendChild(kind);
+        host.appendChild(card);
+      });
+      return people.length;
+    }
+  })();
+</script>
+</body>
+</html>
