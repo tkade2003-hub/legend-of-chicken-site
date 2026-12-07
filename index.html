@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legend of Chicken</title>
-<meta name="description" content="Legend of Chicken is a cozy idle RPG built in the open. One dollar helps us quit our 9 to 5 and build our game full time.">
+<title>Ashfall</title>
+<meta name="description" content="Ashfall is an epic VR dark fantasy RPG in development. One dollar a month helps us quit our 9 to 5 and build it full time.">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
   :root{
-    --bg:#04060c;
+    --bg:#050404;
     --panel:rgba(255,255,255,0.025);
     --line:rgba(255,255,255,0.14);
-    --ink:#f4f1e8;
-    --dim:#a9a294;
-    --gold:#e8a93d;
-    --goldsoft:#f5c86b;
-    --golddeep:#9c6b14;
+    --ink:#f5efe6;
+    --dim:#a79c8f;
+    --ember:#ff7a2f;
+    --embersoft:#ffb877;
+    --emberdeep:#9c4414;
+    --fel:#59ff4d;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -43,23 +44,20 @@
   h1,h2,.display{font-family:'Oswald','Archivo',sans-serif;text-transform:uppercase;line-height:0.98;letter-spacing:0.01em;}
   .eyebrow{
     font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;letter-spacing:0.28em;
-    text-transform:uppercase;color:var(--goldsoft);
+    text-transform:uppercase;color:var(--embersoft);
   }
   .btn{
     display:inline-block;text-decoration:none;font-family:'Oswald',sans-serif;
     text-transform:uppercase;letter-spacing:0.08em;font-weight:600;
     padding:14px 30px;border-radius:999px;font-size:1rem;text-align:center;
   }
-  .btngold{
-    background:linear-gradient(180deg,var(--goldsoft),var(--gold));
-    color:#23180a;box-shadow:0 8px 28px rgba(232,169,61,0.35);
+  .btnember{
+    background:linear-gradient(180deg,var(--embersoft),var(--ember));
+    color:#2a1204;box-shadow:0 8px 28px rgba(255,122,47,0.35);
   }
-  .btngold:hover{background:linear-gradient(180deg,#ffd98c,var(--goldsoft));}
+  .btnember:hover{background:linear-gradient(180deg,#ffc79c,var(--embersoft));}
   .btnghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,0.03);}
-  .btnghost:hover{border-color:var(--goldsoft);color:var(--goldsoft);}
-  model-viewer{width:100%;background:transparent;--poster-color:transparent;}
-  .fallback{position:relative;margin:0;background:radial-gradient(70% 60% at 50% 42%,rgba(232,169,61,0.10),transparent 70%),#070a14;}
-  .fallback img{width:100%;height:100%;object-fit:contain;display:block;}
+  .btnghost:hover{border-color:var(--embersoft);color:var(--embersoft);}
 
   /* header */
   .topbar{
@@ -69,51 +67,42 @@
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);}
   .brand img{width:40px;height:40px;border-radius:11px;}
   .brand span{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:0.14em;font-size:1rem;text-transform:uppercase;}
-  .brand b{color:var(--goldsoft);font-weight:700;}
-  nav{display:flex;gap:22px;flex-wrap:wrap;}
-  nav a{
-    text-decoration:none;color:var(--dim);font-size:0.8rem;font-weight:600;
-    letter-spacing:0.16em;text-transform:uppercase;
-  }
-  nav a:hover{color:var(--goldsoft);}
-  .topbar .btn{padding:10px 22px;font-size:0.85rem;}
+  .brand b{color:var(--embersoft);font-weight:700;}
 
   /* hero */
   .hero{display:grid;grid-template-columns:1.05fr 0.95fr;min-height:600px;}
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background:url('assets/hero.webp') center/cover no-repeat;
-    opacity:0.20;
-  }
   .hero::after{
     content:"";position:absolute;inset:0;
-    background:radial-gradient(60% 80% at 78% 40%,rgba(232,169,61,0.16),transparent 60%),
-               linear-gradient(90deg,rgba(4,6,12,0.55),transparent 65%);
+    background:radial-gradient(60% 80% at 78% 40%,rgba(255,122,47,0.14),transparent 60%),
+               linear-gradient(90deg,rgba(5,4,4,0.55),transparent 65%);
   }
   .hero-copy{position:relative;z-index:2;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:22px;}
   .hero-copy h1{font-size:4.4rem;font-weight:700;}
-  .hero-copy h1 em{font-style:normal;color:var(--goldsoft);}
-  .hero-copy p{color:#d8d2c2;max-width:480px;font-size:1.06rem;}
+  .hero-copy h1 em{font-style:normal;color:var(--embersoft);}
+  .hero-copy p{color:#ddd3c4;max-width:480px;font-size:1.06rem;}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
   .hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
   .badge{
     font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);
     border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;
   }
-  a.badge:hover{color:var(--goldsoft);border-color:var(--goldsoft);}
-  .hero-view{position:relative;z-index:2;display:flex;align-items:stretch;padding:18px;}
-  .hero-view model-viewer,.hero-view .fallback{flex:1;height:560px;}
-  .hero-view .fallback img{border-radius:14px;}
+  .hero-media{position:relative;z-index:2;padding:18px;display:flex;}
+  .hero-media .frame{
+    position:relative;flex:1;border-radius:14px;overflow:hidden;background:#0a0605;min-height:420px;
+  }
+  .hero-media video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  }
 
   /* gameplay */
   .gameplay{display:grid;grid-template-columns:1fr 1fr;gap:0;}
   .video-card{position:relative;min-height:420px;}
   .video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,6,12,0.75));}
+  .video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,4,4,0.75));}
   .video-cap{
     position:absolute;z-index:2;left:22px;bottom:18px;right:22px;
     font-family:ui-monospace,Menlo,monospace;font-size:0.7rem;letter-spacing:0.24em;
-    text-transform:uppercase;color:var(--goldsoft);
+    text-transform:uppercase;color:var(--embersoft);
   }
   .feat{padding:44px 44px 38px;}
   .feat h2{font-size:2.6rem;font-weight:700;margin:10px 0 14px;}
@@ -125,24 +114,34 @@
   .feat h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.02rem;letter-spacing:0.05em;font-weight:600;}
   .feat p{color:var(--dim);font-size:0.94rem;}
 
+  /* 3D viewer slots */
+  .glb-view{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,rgba(255,122,47,0.08),transparent 70%),#0a0605;}
+  .glb-view .viewer-poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:22px;
+    transition:opacity 0.9s ease;
+  }
+  .glb-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;z-index:1;}
+  .glb-view canvas:active{cursor:grabbing;}
+  .glb-view.viewer-live .viewer-poster{opacity:0;}
+  .glb-view.viewer-failed canvas{display:none;}
+  .glb-view.viewer-failed .viewer-poster{opacity:1;}
+
   /* loot showcase */
   .loot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:40px 44px 6px;flex-wrap:wrap;}
   .loot-head h2{font-size:3rem;font-weight:700;}
   .loot-head p{color:var(--dim);max-width:420px;font-size:0.98rem;}
-  /* loot showcase: one full width stage holding the three named treasures */
-  .loot-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:30px 34px 64px;}
+  .loot-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;padding:30px 34px 64px;}
   .loot-card{
     border-radius:16px;display:flex;flex-direction:column;position:relative;
     background:rgba(255,255,255,0.015);border:1px solid var(--line);
   }
-  .loot-frame{position:relative;overflow:hidden;border-radius:15px 15px 0 0;background:#070a14;}
-  .loot-frame img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;padding:22px;}
+  .loot-frame{position:relative;overflow:hidden;border-radius:15px 15px 0 0;background:#0a0605;aspect-ratio:4/3;}
   .exclusive{
     position:absolute;top:16px;left:16px;z-index:3;
     font-family:ui-monospace,Menlo,monospace;font-size:0.64rem;letter-spacing:0.22em;
-    text-transform:uppercase;color:#0d0a04;background:linear-gradient(180deg,var(--goldsoft),var(--gold));
+    text-transform:uppercase;color:#2a1204;background:linear-gradient(180deg,var(--embersoft),var(--ember));
     border-radius:999px;padding:7px 12px;font-weight:700;
-    box-shadow:0 6px 20px rgba(232,169,61,0.40);
+    box-shadow:0 6px 20px rgba(255,122,47,0.40);
   }
   .loot-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
   .loot-card-body h3{font-family:'Oswald',sans-serif;font-size:1.35rem;text-transform:uppercase;font-weight:600;line-height:1.15;}
@@ -170,7 +169,7 @@
     to{box-shadow:0 0 48px rgba(255,77,77,0.42),inset 0 0 30px rgba(255,77,77,0.09);}
   }
 
-  /* loot card stats, in the reference showcase style */
+  /* loot card stats */
   .stats{display:flex;flex-direction:column;gap:11px;width:100%;}
   .stat-row{
     display:flex;justify-content:space-between;align-items:baseline;
@@ -185,7 +184,7 @@
   .unique-float{
     position:absolute;left:20px;bottom:-20px;z-index:4;max-width:86%;
     transform:rotate(-2deg);
-    background:#0b0f1c;border:1px solid var(--line);border-radius:12px;
+    background:#140b06;border:1px solid var(--line);border-radius:12px;
     padding:11px 15px;color:var(--dim);font-size:0.92rem;
     box-shadow:0 14px 34px rgba(0,0,0,0.55);
   }
@@ -201,34 +200,54 @@
     font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
     font-size:2.5rem;line-height:1.22;max-width:980px;margin:0 auto;
   }
-  .statement .coin{
+  .statement .ember-dot{
     display:inline-block;width:0.82em;height:0.82em;border-radius:50%;
-    background:radial-gradient(circle at 35% 32%,#ffe3a1,var(--gold) 60%,var(--golddeep));
+    background:radial-gradient(circle at 35% 32%,#ffe3a1,var(--ember) 60%,var(--emberdeep));
     vertical-align:-0.08em;margin:0 0.08em;
-    box-shadow:inset 0 0 0 3px rgba(35,24,10,0.25);
+    box-shadow:inset 0 0 0 3px rgba(42,18,4,0.25),0 0 18px rgba(255,122,47,0.55);
   }
-  .statement em{font-style:normal;color:var(--goldsoft);}
+  .statement em{font-style:normal;color:var(--embersoft);}
 
-  /* gold */
-  .gold-head{text-align:center;padding:42px 30px 0;}
-  .gold-head h2{font-size:3rem;font-weight:700;margin-top:10px;}
-  .gold-stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:10px;padding:10px 34px 6px;}
-  .gold-view{position:relative;}
-  .gold-view::before{
-    content:"";position:absolute;inset:8% 4%;
-    background:radial-gradient(50% 50% at 50% 50%,rgba(232,169,61,0.22),transparent 70%);
+  /* ember currency */
+  .ember-head{text-align:center;padding:42px 30px 0;}
+  .ember-head h2{font-size:3rem;font-weight:700;margin-top:10px;}
+  .ember-stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:10px;padding:10px 34px 6px;}
+  .ember-view{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 0 10px;}
+  .ember-orb{
+    position:relative;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle at 42% 38%,#fff3d6 0%,#ffc46b 26%,var(--ember) 55%,var(--emberdeep) 78%,rgba(156,68,20,0) 100%);
+    box-shadow:0 0 70px rgba(255,122,47,0.50),0 0 160px rgba(255,122,47,0.25),inset 0 0 44px rgba(42,18,4,0.35);
+    animation:emberPulse 3.4s ease-in-out infinite alternate;
   }
-  .gold-view model-viewer,.gold-view .fallback{height:430px;position:relative;}
-  .gold-view .fallback img{border-radius:14px;}
+  .ember-orb::before{
+    content:"";position:absolute;inset:-26px;border-radius:50%;
+    border:1px solid rgba(255,184,119,0.35);
+  }
+  .ember-orb::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:
+      radial-gradient(circle 4px at 30% 24%,rgba(255,220,160,0.95),transparent 60%),
+      radial-gradient(circle 3px at 68% 18%,rgba(255,220,160,0.8),transparent 60%),
+      radial-gradient(circle 5px at 78% 62%,rgba(255,190,110,0.85),transparent 60%),
+      radial-gradient(circle 3px at 22% 70%,rgba(255,190,110,0.8),transparent 60%);
+  }
+  @keyframes emberPulse{
+    from{transform:scale(0.985);box-shadow:0 0 54px rgba(255,122,47,0.40),0 0 130px rgba(255,122,47,0.20),inset 0 0 44px rgba(42,18,4,0.35);}
+    to{transform:scale(1.02);box-shadow:0 0 84px rgba(255,122,47,0.60),0 0 190px rgba(255,122,47,0.30),inset 0 0 44px rgba(42,18,4,0.35);}
+  }
+  .ember-cap{
+    font-family:ui-monospace,Menlo,monospace;font-size:0.7rem;letter-spacing:0.24em;
+    text-transform:uppercase;color:var(--embersoft);text-align:center;
+  }
   .callouts{display:flex;flex-direction:column;gap:26px;padding:20px 6px;}
-  .callout h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1rem;letter-spacing:0.06em;font-weight:600;color:var(--goldsoft);}
+  .callout h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1rem;letter-spacing:0.06em;font-weight:600;color:var(--embersoft);}
   .callout p{color:var(--dim);font-size:0.92rem;margin-top:3px;}
   .callouts.right{text-align:right;}
-  .gold-note{
+  .ember-note{
     text-align:center;color:var(--dim);font-size:0.92rem;max-width:720px;
     margin:0 auto;padding:6px 30px 40px;
   }
-  .gold-note b{color:var(--ink);}
+  .ember-note b{color:var(--ink);}
 
   /* generic sections */
   .section{padding:46px 44px;}
@@ -246,16 +265,16 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
   .tier{
     border:1px solid var(--line);border-radius:16px;padding:30px 26px;text-align:center;overflow:hidden;
-    background:radial-gradient(80% 50% at 50% 0%,rgba(232,169,61,0.10),transparent 65%),rgba(255,255,255,0.015);
+    background:radial-gradient(80% 50% at 50% 0%,rgba(255,122,47,0.10),transparent 65%),rgba(255,255,255,0.015);
     display:flex;flex-direction:column;gap:10px;align-items:center;
   }
   .tier h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.3rem;font-weight:600;letter-spacing:0.06em;}
-  .tier .price{font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--goldsoft);line-height:1;}
+  .tier .price{font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--embersoft);line-height:1;}
   .tier .per{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--dim);}
   .tier p{color:var(--dim);font-size:0.94rem;}
   .tier .btn{margin-top:8px;}
-  .tier-art{margin:-30px -26px 16px;background:#070a14;border-bottom:1px solid var(--line);}
-  .tier-art img{width:100%;height:190px;object-fit:contain;display:block;padding:16px;}
+  .tier-art{margin:-30px -26px 16px;background:#0a0605;border-bottom:1px solid var(--line);}
+  .tier-art img{width:100%;height:190px;object-fit:cover;display:block;}
   .support-note{color:var(--dim);font-size:0.92rem;margin-top:18px;text-align:center;}
 
   /* contributor wall */
@@ -265,12 +284,12 @@
     border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-decoration:none;
     background:rgba(255,255,255,0.015);color:var(--ink);
   }
-  .person:hover{border-color:var(--goldsoft);}
+  .person:hover{border-color:var(--embersoft);}
   .person img{width:64px;height:64px;border-radius:50%;object-fit:cover;}
   .avatar-fallback{
     width:64px;height:64px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(180deg,var(--goldsoft),var(--gold));color:#23180a;
+    background:linear-gradient(180deg,var(--embersoft),var(--ember));color:#2a1204;
     font-family:'Oswald',sans-serif;font-weight:700;font-size:1.3rem;
   }
   .person-name{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.05em;font-size:1rem;font-weight:600;}
@@ -288,8 +307,7 @@
   /* start */
   .start{display:grid;grid-template-columns:0.95fr 1.05fr;align-items:stretch;}
   .start-view{padding:18px;display:flex;}
-  .start-view model-viewer,.start-view .fallback{flex:1;height:460px;}
-  .start-view .fallback img{border-radius:14px;}
+  .start-view img{flex:1;height:460px;width:100%;object-fit:cover;border-radius:14px;display:block;}
   .start-copy{padding:52px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:flex-start;}
   .start-copy h2{font-size:3.4rem;font-weight:700;}
   .start-copy p{color:var(--dim);max-width:460px;}
@@ -299,15 +317,14 @@
     text-align:center;color:var(--dim);padding:26px 10px 6px;font-size:0.92rem;
   }
   footer img{width:48px;height:48px;border-radius:13px;margin:0 auto 10px;display:block;}
-  footer a{color:var(--goldsoft);text-decoration:none;}
-  footer a:hover{text-decoration:underline;}
+  footer .fname{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink);font-size:1rem;}
   footer p{margin-top:5px;}
 
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;min-height:0;}
     .hero-copy{padding:40px 26px 8px;}
     .hero-copy h1{font-size:2.9rem;}
-    .hero-view model-viewer,.hero-view .fallback{height:400px;}
+    .hero-media .frame{min-height:300px;}
     .gameplay{grid-template-columns:1fr;}
     .video-card{min-height:300px;}
     .feat{padding:32px 26px;}
@@ -316,14 +333,13 @@
     .loot-head h2{font-size:2.3rem;}
     .statement{padding:48px 26px;}
     .statement p{font-size:1.55rem;}
-    .gold-stage{grid-template-columns:1fr;padding:6px 22px;}
-    .gold-view{order:-1;}
-    .gold-view model-viewer,.gold-view .fallback{height:320px;}
+    .ember-stage{grid-template-columns:1fr;padding:6px 22px;}
+    .ember-view{order:-1;}
     .callouts.right{text-align:left;}
     .section{padding:36px 26px;}
     .tiers{grid-template-columns:1fr;}
     .start{grid-template-columns:1fr;}
-    .start-view model-viewer,.start-view .fallback{height:360px;}
+    .start-view img{height:360px;}
     .start-copy{padding:34px 26px 40px;}
     .start-copy h2{font-size:2.5rem;}
     .page{padding:18px 12px 44px;}
@@ -335,58 +351,61 @@
 
   <div class="meta">
     <span>// Main page</span>
-    <span>Open source idle RPG</span>
+    <span>VR dark fantasy RPG</span>
     <span>Desktop and mobile</span>
   </div>
 
   <div class="panel">
     <div class="topbar">
-      <a class="brand" href="https://github.com/tkade2003-hub/LegendOfChicken">
-        <img src="assets/icon.png" alt="Legend of Chicken icon">
-        <span>Legend <b>of</b> Chicken</span>
+      <a class="brand" href="#top" id="top">
+        <img src="assets/icon.webp" alt="Ashfall icon, a burning ember rune">
+        <span>Ash<b>fall</b></span>
       </a>
     </div>
   </div>
 
   <section class="panel hero">
     <div class="hero-copy">
-      <span class="eyebrow">Legend of Chicken</span>
+      <span class="eyebrow">Ashfall, a VR dark fantasy RPG</span>
       <h1>Help us build <em>our game</em> and quit our 9 to 5</h1>
-      <p>One dollar a month helps us quit our 9 to 5 and build Legend of Chicken full time, together. It is a cozy idle RPG about brave chickens, big loot, and bigger bosses, built in the open and growing one sponsor, one contributor, and one dollar at a time. They look harmless enough. Peck one, and the whole flock answers.</p>
+      <p>One dollar a month helps us quit our 9 to 5 and build Ashfall full time, together. Ashfall is a VR dark fantasy RPG in development. You do not watch the end of the world here. You stand in it, blade in hand, while the sky tears open and the dead world burns around you.</p>
       <div class="hero-cta">
-        <a class="btn btngold" href="#sponsor">Sponsor for $1</a>
+        <a class="btn btnember" href="#sponsor">Sponsor for $1</a>
         <a class="btn btnghost" href="#loot">See the loot</a>
       </div>
       <div class="hero-badges">
-        <span class="badge">Built in the open</span>
-        <span class="badge">Idle RPG</span>
+        <span class="badge">Built for VR</span>
+        <span class="badge">Dark fantasy RPG</span>
+        <span class="badge">In development</span>
         <span class="badge">Community funded</span>
       </div>
     </div>
-    <div class="hero-view">
-      <model-viewer src="assets/chicken-knight.glb" poster="assets/knight-2d.webp"
-        alt="A heroic armored chicken knight holding a sword and shield"
-        auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
-        data-fallback="assets/knight-2d.webp"></model-viewer>
+    <div class="hero-media">
+      <div class="frame">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp"
+          aria-label="Ashfall hero film: a burning blade raised over a ruined world under a fel green sky">
+          <source src="assets/hero-loop.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </section>
 
   <section class="panel gameplay" id="gameplay">
     <div class="video-card">
-      <img src="assets/battleground.png" alt="The battleground where the flock fights wave after wave of enemies">
-      <span class="video-cap">The flock in battle</span>
+      <img src="assets/vista-reach.webp" alt="The Ashen Reach: floating ruins and a fel green vortex over a burning city">
+      <span class="video-cap">The Ashen Reach, from inside the headset</span>
     </div>
     <div class="feat">
       <span class="eyebrow">How it plays</span>
       <h2>Gameplay features</h2>
-      <p class="feat-lead">Every gamer learns one rule sooner or later: never cross the chickens. Ours took it to heart. Cross one and the whole flock descends, feathers first, and in this game that unstoppable swarm fights for you.</p>
+      <p class="feat-lead">Ashfall is built for VR first. You do not press a button to swing a sword. You swing it. Every feature below is designed around your body in the room, not a thumb on a stick.</p>
       <ul>
-        <li><img src="assets/feature-autobattle.webp" alt="The flock charging into battle on its own"><div><h3>Auto battling chickens</h3><p>Your chickens fight bravely without you tapping a thing. You lead, they charge.</p></div></li>
-        <li><img src="assets/feature-loot.webp" alt="A chest spilling over with dropped loot and gear"><div><h3>Loot and equipment</h3><p>Every victory drops gear. Suit up your flock and watch the numbers climb.</p></div></li>
-        <li><img src="assets/feature-talent.webp" alt="A glowing talent tree with a chicken at its base"><div><h3>Talent tree</h3><p>Spend points to shape how each chicken grows, from sturdy tanks to mighty strikers.</p></div></li>
-        <li><img src="assets/feature-boss.webp" alt="A giant boss looming over one small brave chicken"><div><h3>Boss fights</h3><p>Stages end with bosses that test your build, your gear, and your nerve.</p></div></li>
-        <li><img src="assets/feature-offline.webp" alt="Chickens asleep in the coop while rewards pile up"><div><h3>Offline earnings</h3><p>The flock keeps working while you are away. Come back to a pile of rewards.</p></div></li>
-        <li><img src="assets/feature-rush.webp" alt="A timed scramble for gold with a boss looming behind"><div><h3>Gold Rush and Boss Rush</h3><p>Gold Rush is a timed scramble for bonus coins. Boss Rush throws the biggest fights at you, back to back, for the biggest rewards.</p></div></li>
+        <li><img src="assets/feature-combat.webp" alt="A gauntlet gripping a flaming greatsword, parrying a demon claw"><div><h3>First person blade combat</h3><p>The blade is in your hand. Every swing, parry, and block is yours, at your speed, with your arm.</p></div></li>
+        <li><img src="assets/feature-loot.webp" alt="An armored hand lifting a glowing amulet from a stone altar"><div><h3>Hand tracked looting</h3><p>Reach out and take it. Gear, relics, and ember are lifted by your own hand, never picked from a menu.</p></div></li>
+        <li><img src="assets/feature-boss.webp" alt="A colossal horned demon towering over one small knight"><div><h3>Room scale boss fights</h3><p>Bosses at true scale. You step, duck, and circle for your life in the space around you.</p></div></li>
+        <li><img src="assets/feature-mount.webp" alt="A rider galloping across ash plains on a demonic fel mount"><div><h3>Mounts</h3><p>Bond a felstrider and ride the Reach. Few mounts survive the corruption. This one feeds on it.</p></div></li>
+        <li><img src="assets/feature-progression.webp" alt="A glowing ember rune path carved into a great stone wall"><div><h3>Progression</h3><p>Carve your path into the Ember Path. Every rune you light bends your build toward the fighter you mean to be.</p></div></li>
+        <li><img src="assets/feature-camp.webp" alt="A war camp at night, tents and banners around a great campfire"><div><h3>Offline war camps</h3><p>Your war camp holds the line while you are away. Return to ember, supplies, and word of what the night tried.</p></div></li>
       </ul>
     </div>
   </section>
@@ -394,136 +413,171 @@
   <section class="panel" id="loot">
     <div class="loot-head">
       <div>
-        <span class="eyebrow">Fresh from the boss</span>
+        <span class="eyebrow">Relics of the fallen world</span>
         <h2>Legendary loot</h2>
       </div>
-      <p>Gear is the heart of the grind. Every victory drops something, and the best of it comes from the biggest fights. Three treasures stand above the rest, so rare the flock named them, and all three are reserved for our earliest supporters.</p>
+      <p>Gear is the heart of the grind. Four treasures stand above the rest, so rare the warband named them, and all four are reserved for our earliest supporters. Each one below is the real model from the game, turning in real time.</p>
     </div>
     <div class="loot-cards">
-      <article class="loot-card rarity-legendary">
-        <div class="loot-frame">
-          <span class="exclusive">Early Supporter Exclusive</span>
-          <img src="assets/loot-dawnbreak.webp" alt="Dawnbreak, a golden sword wreathed in light">
-        </div>
-        <div class="loot-card-body">
-          <span class="rarity">Legendary</span>
-          <h3>Dawnbreak, Blade of the First Rooster</h3>
-          <div class="stats">
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">92</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:92%"></div></div>
-            </div>
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Speed</span><span class="stat-value">55</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:55%"></div></div>
-            </div>
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">20</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:20%"></div></div>
-            </div>
-          </div>
-        </div>
-        <p class="unique-float"><b>First Light:</b> the first strike of every wave hits twice.</p>
-      </article>
       <article class="loot-card rarity-mythic">
         <div class="loot-frame">
           <span class="exclusive">Early Supporter Exclusive</span>
-          <img src="assets/loot-aegis.webp" alt="Aegis of the Unbroken Flock, a great shield stamped with the flock crest">
-        </div>
-        <div class="loot-card-body">
-          <span class="rarity">Mythic</span>
-          <h3>Aegis of the Unbroken Flock</h3>
-          <div class="stats">
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Defense</span><span class="stat-value">100</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
-            </div>
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">25</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:25%"></div></div>
-            </div>
-            <div class="stat">
-              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">50</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div>
-            </div>
+          <div class="glb-view" data-model="assets/corrupted_ashbringer.glb" data-emissive="#ff6a1f" data-emissive-intensity="0.4" data-bloom="0.7" data-pitch="0.3" role="img" aria-label="The Corrupted Ashbringer, a blackened greatsword wreathed in ember flame, turning in 3D">
+            <img class="viewer-poster" src="assets/poster-ashbringer.webp" alt="The Corrupted Ashbringer, a blackened greatsword wreathed in ember flame">
           </div>
         </div>
-        <p class="unique-float"><b>Stand Together:</b> the flock behind it takes half damage.</p>
-      </article>
-      <article class="loot-card rarity-mythic">
-        <div class="loot-frame">
-          <span class="exclusive">Early Supporter Exclusive</span>
-          <img src="assets/helmet-2d.webp" alt="Ember Crown, a mythic helmet crowned in gold with a burning red gem">
-        </div>
         <div class="loot-card-body">
           <span class="rarity">Mythic</span>
-          <h3>Ember Crown, Helm of the First Flame</h3>
+          <h3>Corrupted Ashbringer</h3>
+          <p>The blade that burned its own kingdom. It still remembers how.</p>
           <div class="stats">
             <div class="stat">
-              <div class="stat-row"><span class="stat-label">Defense</span><span class="stat-value">85</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">98</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:98%"></div></div>
             </div>
             <div class="stat">
-              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">40</span></div>
+              <div class="stat-row"><span class="stat-label">Speed</span><span class="stat-value">40</span></div>
               <div class="stat-bar"><div class="stat-fill" style="width:40%"></div></div>
             </div>
             <div class="stat">
-              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">65</span></div>
-              <div class="stat-bar"><div class="stat-fill" style="width:65%"></div></div>
+              <div class="stat-row"><span class="stat-label">Corruption</span><span class="stat-value">90</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
             </div>
           </div>
         </div>
-        <p class="unique-float"><b>Ember Crown:</b> bosses burn for a share of their health every turn.</p>
+        <p class="unique-float"><b>Ashen Verdict:</b> every third strike erupts in fel flame.</p>
+      </article>
+      <article class="loot-card rarity-legendary">
+        <div class="loot-frame">
+          <span class="exclusive">Early Supporter Exclusive</span>
+          <div class="glb-view" data-model="assets/cuirass.glb" data-emissive="#ffb63d" data-emissive-intensity="0.22" data-bloom="0.45" data-zoom="1.3" data-env="0.35" data-pitch="0.3" role="img" aria-label="The Cuirass of the Ember Court, dark steel and gold breastplate, turning in 3D">
+            <img class="viewer-poster" src="assets/poster-cuirass.webp" alt="The Cuirass of the Ember Court, dark steel and gold breastplate">
+          </div>
+        </div>
+        <div class="loot-card-body">
+          <span class="rarity">Legendary</span>
+          <h3>Cuirass of the Ember Court</h3>
+          <p>Worn by the last guard of a court that chose to burn rather than kneel.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Defense</span><span class="stat-value">95</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">30</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:30%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Resolve</span><span class="stat-value">70</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="unique-float"><b>Last Light:</b> once each fight, a killing blow leaves you standing at one health, wreathed in fire.</p>
+      </article>
+      <article class="loot-card rarity-mythic">
+        <div class="loot-frame">
+          <span class="exclusive">Early Supporter Exclusive</span>
+          <div class="glb-view" data-model="assets/felstrider_mount.glb" data-emissive="#59ff4d" data-emissive-intensity="0.4" data-bloom="0.7" data-pitch="0.3" role="img" aria-label="The Felstrider, a demonic mount with fel green fire in its cracked hide, turning in 3D">
+            <img class="viewer-poster" src="assets/poster-felstrider.webp" alt="The Felstrider, a demonic mount with fel green fire in its cracked hide">
+          </div>
+        </div>
+        <div class="loot-card-body">
+          <span class="rarity">Mythic Mount</span>
+          <h3>Felstrider, Terror of the Reach</h3>
+          <p>It walked out of the fel fire changed. It has been walking toward war ever since.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Speed</span><span class="stat-value">88</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:88%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">65</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:65%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Dread</span><span class="stat-value">80</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="unique-float"><b>Fel Stride:</b> its hooves leave a trail of fel fire that burns whatever follows.</p>
+      </article>
+      <article class="loot-card rarity-legendary">
+        <div class="loot-frame">
+          <span class="exclusive">Early Supporter Exclusive</span>
+          <div class="glb-view" data-model="assets/travelers_duck.glb" data-emissive="#ffb347" data-emissive-intensity="0.18" data-bloom="0.5" data-zoom="1.15" data-pitch="0.3" role="img" aria-label="The Traveler's Duck, a small duck with a scarf and a brass pendant, turning in 3D">
+            <img class="viewer-poster" src="assets/poster-duck.webp" alt="The Traveler's Duck, a small duck with a scarf and a brass pendant">
+          </div>
+        </div>
+        <div class="loot-card-body">
+          <span class="rarity">Legendary Companion</span>
+          <h3>The Traveler's Duck</h3>
+          <p>The legendary companion the corruption could not touch. It has crossed the whole Reach. Nothing has ever hurried it.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Luck</span><span class="stat-value">100</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Comfort</span><span class="stat-value">95</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
+            </div>
+            <div class="stat">
+              <div class="stat-row"><span class="stat-label">Power</span><span class="stat-value">5</span></div>
+              <div class="stat-bar"><div class="stat-fill" style="width:5%"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="unique-float"><b>Unbothered:</b> corruption, fear, and despair cannot touch it. The whole warband stands taller near it.</p>
       </article>
     </div>
   </section>
 
   <section class="panel statement">
-    <p>Legend of Chicken <span class="coin"></span> is a cozy idle RPG built in the open, where <em>brave chickens</em> battle, loot, and take down bosses while you make the calls that matter <span class="coin"></span></p>
+    <p>Ashfall <span class="ember-dot"></span> is a VR dark fantasy RPG in development, where <em>you stand inside</em> the end of the world, blade in hand, and decide what the fire leaves standing <span class="ember-dot"></span></p>
   </section>
 
-  <section class="panel" id="gold">
-    <div class="gold-head">
-      <span class="eyebrow">The flock treasury</span>
-      <h2>Gold of the flock</h2>
+  <section class="panel" id="ember">
+    <div class="ember-head">
+      <span class="eyebrow">The currency of the fallen world</span>
+      <h2>Ember</h2>
     </div>
-    <div class="gold-stage">
+    <div class="ember-stage">
       <div class="callouts">
         <div class="callout">
-          <h3>Gold Rush</h3>
-          <p>A timed scramble for bonus coins, over in a flash.</p>
+          <h3>Earned in battle</h3>
+          <p>Every victory feeds the fire. Ember is won, never given.</p>
         </div>
         <div class="callout">
-          <h3>Boss Rush</h3>
-          <p>The biggest fights, back to back, for the biggest rewards.</p>
+          <h3>Loot on every victory</h3>
+          <p>Fallen enemies drop ember with their gear.</p>
         </div>
         <div class="callout">
-          <h3>Offline earnings</h3>
-          <p>The flock keeps working while you are away. Come back to a pile of rewards.</p>
+          <h3>War camps gather it</h3>
+          <p>Your camp gathers ember while you are away.</p>
         </div>
       </div>
-      <div class="gold-view">
-        <model-viewer src="assets/golden-egg.glb"
-          alt="A golden egg resting on a small nest of coins"
-          auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
-          data-fallback="assets/egg-2d.webp"></model-viewer>
+      <div class="ember-view">
+        <div class="ember-orb" role="img" aria-label="A glowing ember, the currency of Ashfall"></div>
+        <p class="ember-cap">Ember, earned and spent in game only</p>
       </div>
       <div class="callouts right">
         <div class="callout">
-          <h3>Loot on every victory</h3>
-          <p>Every win drops gear and gold for the flock.</p>
+          <h3>Spend it at the smith</h3>
+          <p>Ember reforges blades and mends plate.</p>
         </div>
         <div class="callout">
-          <h3>Gear makes numbers climb</h3>
-          <p>Suit up your chickens and watch them grow stronger.</p>
+          <h3>Bond your mounts</h3>
+          <p>A felstrider answers to ember and nerve.</p>
         </div>
         <div class="callout">
-          <h3>Earned by playing</h3>
-          <p>Gold is won inside the game. It is never bought, sold, or traded.</p>
+          <h3>Raise your camp</h3>
+          <p>Walls, banners, and stores, all raised with ember.</p>
         </div>
       </div>
     </div>
-    <p class="gold-note"><b>Plain and simple:</b> Legend of Chicken has no blockchain, no crypto coin, and no items for sale. The gold on this page is the gold your chickens earn while they play.</p>
+    <p class="ember-note"><b>Plain and simple:</b> ember lives inside Ashfall and nowhere else. It is earned by playing and spent in the game. There is no coin for sale, nothing to trade, and nothing on this page is an investment.</p>
   </section>
 
   <section class="panel section">
@@ -536,16 +590,16 @@
         <p>Hours are the scarcest resource a small team has. Sponsorships buy us time to design, code, and polish.</p>
       </div>
       <div class="card">
-        <h3>Art</h3>
-        <p>New chickens, new enemies, and new stages all begin as art. Your dollar helps the flock look its best.</p>
+        <h3>World and creature art</h3>
+        <p>New regions, new armor, and new horrors all begin as art. Your dollar helps the fallen world look the way it should.</p>
       </div>
       <div class="card">
-        <h3>Sound</h3>
-        <p>Music, battle sounds, and cheerful clucks make the world feel alive. Sponsors help pay for them.</p>
+        <h3>Spatial sound</h3>
+        <p>In VR you hear the boss before you see it. Sponsors help pay for the sound that makes the Reach feel real.</p>
       </div>
       <div class="card">
-        <h3>Tools</h3>
-        <p>Software, services, and hardware keep the project running. Small gifts cover small bills, and small bills add up.</p>
+        <h3>Headsets and tools</h3>
+        <p>VR is built on hardware. Sponsorships keep headsets on our heads, software licensed, and the project running.</p>
       </div>
     </div>
   </section>
@@ -556,33 +610,33 @@
     <p class="lead">Pick a level that feels right. Every level comes with our gratitude and a community that is glad you are here.</p>
     <div class="tiers">
       <div class="tier">
-        <div class="tier-art"><img src="assets/chickens.png" alt="A proud flock of chickens ready for adventure"></div>
+        <div class="tier-art"><img src="assets/tier-supporter.webp" alt="A fel crystal shard burning with green inner fire"></div>
         <h3>Supporter</h3>
         <div class="price">$1</div>
         <div class="per">One dollar a month</div>
-        <p>You keep the lights on and the flock fed. Thank you for believing in a chicken with a dream.</p>
+        <p>You keep the fire lit while the world gets built. Thank you for standing with us at the start.</p>
         <form class="checkout-form" data-tier="supporter" method="post" action="#">
-          <button class="btn btngold" type="submit">Become a Supporter</button>
+          <button class="btn btnember" type="submit">Become a Supporter</button>
         </form>
       </div>
       <div class="tier">
-        <div class="tier-art"><img src="assets/shield-2d.webp" alt="A round embossed shield with a chicken emblem"></div>
+        <div class="tier-art"><img src="assets/tier-champion.webp" alt="A close view of an ornate cuirass with glowing gold trim"></div>
         <h3>Champion</h3>
         <div class="price">$5</div>
         <div class="per">Five dollars a month</div>
-        <p>You fund real development time every single month. The flock salutes you, Champion.</p>
+        <p>You fund real development time every single month. The warband salutes you, Champion.</p>
         <form class="checkout-form" data-tier="champion" method="post" action="#">
-          <button class="btn btngold" type="submit">Become a Champion</button>
+          <button class="btn btnember" type="submit">Become a Champion</button>
         </form>
       </div>
       <div class="tier">
-        <div class="tier-art"><img src="assets/tier-legend.webp" alt="A golden statue of a proud chicken on a pedestal"></div>
+        <div class="tier-art"><img src="assets/tier-legend.webp" alt="A flaming greatsword planted in cracked black stone"></div>
         <h3>Legend</h3>
         <div class="price">$25</div>
         <div class="per">Twenty five dollars a month</div>
-        <p>You are the wind beneath the wings of this project. Legends like you turn a side project into a life.</p>
+        <p>You carry this project on your shoulders. Legends like you turn a side project into a life.</p>
         <form class="checkout-form" data-tier="legend" method="post" action="#">
-          <button class="btn btngold" type="submit">Become a Legend</button>
+          <button class="btn btnember" type="submit">Become a Legend</button>
         </form>
       </div>
     </div>
@@ -592,7 +646,7 @@
   <section class="panel section" id="contributors">
     <span class="eyebrow">The wall</span>
     <h2>Our contributors</h2>
-    <p class="lead">Everyone here keeps our flock fed with a monthly gift. After a gift lands, each contributor links a GitHub or LinkedIn profile, and the name and picture from that profile take their place here.</p>
+    <p class="lead">Everyone here keeps the fire lit with a monthly gift. After a gift lands, each contributor links a GitHub or LinkedIn profile, and the name and picture from that profile take their place here.</p>
     <div class="wall" id="wall-active"></div>
     <h3 class="wall-sub" id="wall-past-title" hidden>Past contributors</h3>
     <div class="wall" id="wall-past"></div>
@@ -602,7 +656,7 @@
   <section class="panel section devaccess" id="developer-access">
     <span class="eyebrow">Developer access</span>
     <h2>Built in private, opened by hand</h2>
-    <p class="lead">Legend of Chicken is built in private now. The code, the roadmap, and the work in progress live behind a door we open personally, one developer at a time.</p>
+    <p class="lead">Ashfall is built in private. The code, the builds, and the work in progress live behind a door we open personally, one developer at a time.</p>
     <div class="cards">
       <div class="card">
         <h3>Contribute 250 dollars</h3>
@@ -622,100 +676,78 @@
 
   <section class="panel section">
     <span class="eyebrow">Roadmap</span>
-    <h2>Where the flock goes next</h2>
-    <p class="lead">The flock has plans. Here is where the journey goes next.</p>
+    <h2>Where the warband goes next</h2>
+    <p class="lead">The world is burning and the plan is written. Here is where the journey goes next.</p>
     <div class="cards">
       <div class="card">
-        <h3>Summoning rework</h3>
-        <p>New ways to call rare and mighty chickens to the flock.</p>
+        <h3>Combat feel pass</h3>
+        <p>Blade weight, parries, and hit reactions, tuned until a swing feels like a swing.</p>
       </div>
       <div class="card">
-        <h3>Daily and weekly quests</h3>
-        <p>Fresh goals every day and every week, with rewards worth chasing.</p>
+        <h3>The first room scale boss</h3>
+        <p>A giant of the Reach, fought at true scale in the space around you.</p>
       </div>
       <div class="card">
-        <h3>Achievements</h3>
-        <p>Milestones that celebrate every victory, big and small.</p>
+        <h3>The Ashen Reach</h3>
+        <p>The first region: floating ruins, burning fields, and the road to the gate.</p>
       </div>
       <div class="card">
-        <h3>New stage themes</h3>
-        <p>Sunny farms, moonlit coops, and lands the flock has never seen.</p>
+        <h3>The felstrider bond</h3>
+        <p>Tame it, feed it, and ride the mount the corruption made.</p>
       </div>
       <div class="card">
-        <h3>More chickens and gear</h3>
-        <p>New faces for the flock and new loot to hunt, equip, and show off.</p>
+        <h3>War camp progression</h3>
+        <p>Camps that grow while you are away and remember what you built.</p>
+      </div>
+      <div class="card">
+        <h3>Closed VR playtest</h3>
+        <p>Contributors and sponsors in headsets first, before anyone else.</p>
       </div>
     </div>
   </section>
 
   <section class="panel start">
     <div class="start-view">
-      <model-viewer src="assets/chicken-knight.glb" poster="assets/start-sunrise.webp"
-        alt="The flock marching together toward a golden sunrise"
-        auto-rotate camera-controls shadow-intensity="1" exposure="1.1"
-        data-fallback="assets/start-sunrise.webp"></model-viewer>
+      <img src="assets/start-ashfall.webp" alt="A warband of knights walking together toward a colossal burning gate">
     </div>
     <div class="start-copy">
-      <span class="eyebrow">The flock is waiting</span>
+      <span class="eyebrow">The fire is lit</span>
       <h2>Start now</h2>
-      <p>Sponsor for a dollar if you can, tell a friend who loves chickens, or ask about developer access if you build games yourself. Every road leads the same place: a small game, made with love, by a community that believes in it.</p>
+      <p>Sponsor for a dollar if you can, tell a friend who dreams in dark fantasy, or ask about developer access if you build games yourself. Every road leads the same place: a world worth standing in, made by a community that believes in it.</p>
       <div class="start-cta">
-        <a class="btn btngold" href="#sponsor">Give $1 a month</a>
+        <a class="btn btnember" href="#sponsor">Give $1 a month</a>
         <a class="btn btnghost" href="#developer-access">Developer access</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <img src="assets/icon.png" alt="Legend of Chicken icon">
-    <p><a href="https://github.com/tkade2003-hub/LegendOfChicken">Legend of Chicken on GitHub</a></p>
-    <p>Built in the open, with love, by our team and the flock.</p>
+    <img src="assets/icon.webp" alt="Ashfall icon, a burning ember rune">
+    <p class="fname">Ashfall</p>
+    <p>Built in private, with fire, by our team and our sponsors.</p>
   </footer>
 
 </div>
 
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-<script>
-  // If the CDN copy of model-viewer cannot load, fall back to the vendored copy.
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      if (!customElements.get('model-viewer')) {
-        var s = document.createElement('script');
-        s.type = 'module';
-        s.src = 'assets/model-viewer.min.js';
-        document.head.appendChild(s);
-      }
-    }, 1200);
-  });
-  // If a model file is missing, swap the viewer for its fallback art so
-  // the slot never renders blank.
-  document.querySelectorAll('model-viewer').forEach(function (mv) {
-    var done = false;
-    mv.addEventListener('load', function () { done = true; });
-    function swap() {
-      if (done || !mv.isConnected) return;
-      var fig = document.createElement('figure');
-      fig.className = 'fallback';
-      var img = document.createElement('img');
-      img.src = mv.getAttribute('data-fallback') || mv.getAttribute('poster') || '';
-      img.alt = mv.getAttribute('alt') || '';
-      fig.appendChild(img);
-      mv.replaceWith(fig);
-    }
-    mv.addEventListener('error', swap);
-    setTimeout(swap, 9000);
-  });
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
 </script>
+<script type="module" src="assets/viewer.js"></script>
 <script>
   // Payments service address. Empty while this page is staged: the tier
   // buttons show their not open yet note and the contributor wall shows
   // its empty state. At go live, set this to the deployed payments
-  // address (see payments/GO-LIVE.md) and both light up.
-  window.LOC_CONFIG = { paymentsBase: "" };
+  // address and both light up. Checkout products for Ashfall come later.
+  window.ASHFALL_CONFIG = { paymentsBase: "" };
 </script>
 <script>
   (function () {
-    var base = (window.LOC_CONFIG && window.LOC_CONFIG.paymentsBase) || "";
+    var base = (window.ASHFALL_CONFIG && window.ASHFALL_CONFIG.paymentsBase) || "";
 
     // Tier buttons post to the payments service, which opens Stripe
     // Checkout. Until the service address is set, the click only
@@ -777,7 +809,7 @@
         } else {
           var placeholder = document.createElement("span");
           placeholder.className = "avatar-fallback";
-          placeholder.textContent = person.initials || "LC";
+          placeholder.textContent = person.initials || "AF";
           card.appendChild(placeholder);
         }
         var name = document.createElement("span");
